@@ -1,6 +1,14 @@
+# Core
 pandas
+numpy
+joblib
+
+# ML (CPU-only)
 scikit-learn
-xgboost
+
+# API
 fastapi
 uvicorn
-joblib
+
+# Explainability
+shap

@@ -1,7 +1,8 @@
 import pandas as pd
 import joblib
 from sklearn.model_selection import train_test_split
-from xgboost import XGBClassifier
+from sklearn.ensemble import GradientBoostingClassifier
+
 from features.feature_engineering import create_features
 from utils.logger import get_logger
 
@@ -41,16 +42,16 @@ def train():
         X, y, test_size=0.2, random_state=42
     )
 
-    logger.info("Training XGBoost model")
+    logger.info("Training GradientBoosting model")
 
-    # Create XGBoost model
-    model = XGBClassifier(
-        n_estimators=100,
-        max_depth=5,
-        learning_rate=0.1,
-        scale_pos_weight=20,  # Handles class imbalance
-        eval_metric="logloss"
-    )
+    # Create GradientBoosting model
+    model = GradientBoostingClassifier(
+    n_estimators=100,
+    learning_rate=0.1,
+    max_depth=3,
+    random_state=42
+)
+
 
     # Train model
     model.fit(X_train, y_train)

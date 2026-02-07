@@ -1,0 +1,22 @@
+# Ignore virtual environments
+venv/
+.env
+
+# Ignore data
+data/
+*.csv
+
+# Ignore git
+.git
+.gitignore
+
+# Ignore python cache
+__pycache__/
+*.pyc
+
+# Ignore notebooks
+*.ipynb
+
+# Ignore OS junk
+.DS_Store
+Thumbs.db

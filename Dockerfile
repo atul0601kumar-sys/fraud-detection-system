@@ -1,20 +1,21 @@
-# Use lightweight Python image
 FROM python:3.10-slim
 
-# Set working directory inside container
 WORKDIR /app
 
-# Copy requirements
+# Upgrade pip and set reliable index
+RUN pip install --upgrade pip \
+    && pip config set global.index-url https://pypi.org/simple \
+    && pip config set global.trusted-host pypi.org
+
+# Copy only requirements first (better caching)
 COPY requirements.txt .
 
 # Install dependencies
 RUN pip install --no-cache-dir -r requirements.txt
 
-# Copy entire project
+# Copy application code
 COPY . .
 
-# Expose API port
 EXPOSE 8000
 
-# Start FastAPI server
 CMD ["uvicorn", "api.app:app", "--host", "0.0.0.0", "--port", "8000"]
