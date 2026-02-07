@@ -1,3 +1,9 @@
+# Raw data (never push datasets)
+data/raw/
+
+# Processed data
+data/processed/
+
 # Virtual environment
 venv/
 
@@ -7,6 +13,3 @@ __pycache__/
 
 # Trained models
 models/*.pkl
-
-# Environment files
-.env
