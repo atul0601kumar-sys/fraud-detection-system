@@ -1,0 +1,18 @@
+# Model related configuration
+model:
+  name: xgboost
+  threshold: 0.65
+
+# Training configuration
+training:
+  test_size: 0.2
+  random_state: 42
+
+# Paths
+paths:
+  raw_data: data/raw/transactions.csv
+  processed_data: data/processed/features.csv
+  model_path: models/fraud_model.pkl
+business:
+  false_positive_cost: 1
+  false_negative_cost: 10

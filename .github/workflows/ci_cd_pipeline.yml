@@ -1,0 +1,38 @@
+name: Fraud Detection CI/CD Pipeline
+
+# Pipeline runs on every push
+on: [push]
+
+jobs:
+  build-test-train:
+    runs-on: ubuntu-latest
+
+    steps:
+    # Step 1: Checkout code
+    - name: Checkout repository
+      uses: actions/checkout@v3
+
+    # Step 2: Setup Python
+    - name: Set up Python
+      uses: actions/setup-python@v4
+      with:
+        python-version: 3.10
+
+    # Step 3: Install dependencies
+    - name: Install dependencies
+      run: |
+        pip install -r requirements.txt
+        pip install pytest
+
+    # Step 4: Run unit tests
+    - name: Run tests
+      run: pytest tests/
+
+    # Step 5: Train model
+    - name: Train fraud detection model
+      run: python models/train_model.py
+
+    # Step 6: Validate model file exists
+    - name: Validate model artifact
+      run: |
+        test -f models/fraud_model.pkl
